@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeu de Quiz Interactif</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="menu-screen" class="screen active">
+        <h1>Jeu de Quiz Interactif</h1>
+        <div class="menu-form">
+            <label for="theme-select">Choisissez une thématique :</label>
+            <select id="theme-select"></select>
+            <button id="start-game-btn">Commencer le jeu</button>
+            <button id="admin-btn">Panneau d'administration</button>
+        </div>
+        <div class="best-score-display">
+            Meilleur score : <span id="best-score-value">0</span>
+        </div>
+    </div>
+
+    <div id="game-screen" class="screen">
+        <header>
+            <span id="question-counter">Question 1 / 10</span>
+            <span>Score : <span id="current-score">0</span></span>
+        </header>
+        <main>
+            <h2 id="question-theme">Thème</h2>
+            <p id="question-text">La question s'affichera ici.</p>
+            <div id="mode-selection">
+                <p>Choisissez votre mode de réponse :</p>
+                <button id="mode-double" class="mode-btn">Double (10 pts)</button>
+                <button id="mode-carre" class="mode-btn">Carré (20 pts)</button>
+                <button id="mode-cash" class="mode-btn">Cash (30 pts)</button>
+            </div>
+            <div id="answers-container">
+            </div>
+            <p id="feedback"></p>
+        </main>
+    </div>
+
+    <div id="end-screen" class="screen">
+        <h1>Partie terminée !</h1>
+        <p>Votre score final est de : <span id="final-score">0</span></p>
+        <p id="new-record-message" class="hidden">🎉 Bravo ! Nouveau record ! 🎉</p>
+        <div class="end-buttons">
+            <button id="play-again-btn">Rejouer</button>
+            <button id="back-to-menu-btn">Retour au menu</button>
+        </div>
+    </div>
+
+    <div id="admin-screen" class="screen">
+        <h1>Panneau d'Administration</h1>
+        <button id="back-to-menu-from-admin-btn">Retour au menu</button>
+        
+        <div class="admin-container">
+            <div class="admin-form">
+                <h2>Ajouter une question</h2>
+                <form id="add-question-form">
+                    <input type="text" id="q-theme" placeholder="Thème (ex: Sciences)" required>
+                    <input type="text" id="q-text" placeholder="Question" required>
+                    <input type="text" id="q-correct" placeholder="Réponse correcte" required>
+                    <input type="text" id="q-incorrect1" placeholder="Réponse incorrecte 1" required>
+                    <input type="text" id="q-incorrect2" placeholder="Réponse incorrecte 2" required>
+                    <input type="text" id="q-incorrect3" placeholder="Réponse incorrecte 3" required>
+                    <button type="submit">Ajouter la question</button>
+                </form>
+            </div>
+            <div class="admin-list">
+                <h2>Liste des questions</h2>
+                <ul id="questions-list">
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
